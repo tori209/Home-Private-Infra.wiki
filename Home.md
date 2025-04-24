@@ -6,6 +6,8 @@
 README에 적는 대신, 여기에 작업 일지를 적을 예정.  
 여기에 쓴 내용은 어차피 notion에도 똑같이 올릴 생각.
 
+인프라 구성 설정 파일은 이 레포지토리에 계속 추가한다.
+
 ## 가용 하드웨어 자원
 - Chatreey T9H, T10 / SOYO M4 PRO 각 1대
     - 모두 N150, 16GB, 512GB. 비용 문제로 미니 PC가 최선.
@@ -18,8 +20,12 @@ README에 적는 대신, 여기에 작업 일지를 적을 예정.
 ## 목표
 - WOL 설정으로 원격 부팅
 - Ansible, Terraform을 통한 인프라 구성 자동화
-- Kubespray 활용 K8S 클러스터링
+- Kubespray 활용 K8S 클러스터 구축, Cilium CNI 활용.
+  - Istio Integration을 하던가, CNI 변경하던가.
+  - 주력으로 쓰던게 Cilium이라 이걸 쓸 생각인데, 만약 OS를 RHEL 계열(9.5가 Kernel 5.14 제공)로 바꾼다면 kube-proxy-free가 무력화될 가능성 매우 높음. 
+    - ChatGPT가 근거여서 직접 테스트가 필요함. (이거 때문에 Cilium 쓰는 건데...)
 - Jenkins, ArgoCD 등 CI/CD 추가
+- Prometheus, Grafana 얹어서 모니터링 추가.
 
 ## 안할 것
 - 자원 추가 확보나 실제 서버 장비 구하기 전까지는 무조건 보류해야 할 대상들.
