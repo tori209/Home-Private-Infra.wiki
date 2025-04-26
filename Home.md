@@ -14,7 +14,7 @@ README에 적는 대신, 여기에 작업 일지를 적을 예정.
     - 아쉽게도 BMC 칩셋이 없음. IPMI 설정 불가.
     - 대신 Spec 상 WOL은 가능한 것으로 보임. 원격 부팅이라도 가능해서 다행이라고 생각.
 - ASUS RT-82U + Merlin Firmware
-    - WD Elements를 USB에 물려서 NFS 서버로 써먹기 위함.
+    - WD Elements를 USB에 물려서 NFS 서버로 써먹기 위함. (적용 완료; [문서](https://github.com/tori209/Home-Private-Infra/wiki/2025.04.26:-ASUS-%EA%B3%B5%EC%9C%A0%EA%B8%B0%EB%A5%BC-NFS-%EC%84%9C%EB%B2%84%EB%A1%9C-%ED%99%9C%EC%9A%A9) 참고.)
     - 나중에 쿠버네티스 NFS 프로비저너 물려서 Storage로 써먹을 예정.
 - Raspberry Pi 4 Model B
     - 관리 목적으로만 활용할 계획. 성능이 위의 요소보다 좀 달려서, 컴퓨팅 자원으로 쓰긴 어려울 것 같음.
