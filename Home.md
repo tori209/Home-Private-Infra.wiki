@@ -16,6 +16,9 @@ README에 적는 대신, 여기에 작업 일지를 적을 예정.
 - ASUS RT-82U + Merlin Firmware
     - WD Elements를 USB에 물려서 NFS 서버로 써먹기 위함.
     - 나중에 쿠버네티스 NFS 프로비저너 물려서 Storage로 써먹을 예정.
+- Raspberry Pi 4 Model B
+    - 관리 목적으로만 활용할 계획. 성능이 위의 요소보다 좀 달려서, 컴퓨팅 자원으로 쓰긴 어려울 것 같음.
+    - Container 돌릴 필요가 있다면 HypriotOS를 올려야 할 수도 있음. 조교할 때 썼던 자료 참고하자.
 
 ## 목표
 - WOL 설정으로 원격 부팅
