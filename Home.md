@@ -25,8 +25,9 @@ README에 적는 대신, 여기에 작업 일지를 적을 예정.
 - Ansible, Terraform을 통한 인프라 구성 자동화
 - Kubespray 활용 K8S 클러스터 구축, Cilium CNI 활용.
   - Istio Integration을 하던가, CNI 변경하던가.
-  - 주력으로 쓰던게 Cilium이라 이걸 쓸 생각인데, 만약 OS를 RHEL 계열(9.5가 Kernel 5.14 제공)로 바꾼다면 kube-proxy-free가 무력화될 가능성 매우 높음. 
-    - ChatGPT가 근거여서 직접 테스트가 필요함. (이거 때문에 Cilium 쓰는 건데...)
+  - ~주력으로 쓰던게 Cilium이라 이걸 쓸 생각인데, 만약 OS를 RHEL 계열(9.5가 Kernel 5.14 제공)로 바꾼다면 kube-proxy-free가 무력화될 가능성 매우 높음.~ 
+    - ~ChatGPT가 근거여서 직접 테스트가 필요함. (이거 때문에 Cilium 쓰는 건데...)~
+    - (2025.04.28 추가) Cilium Docs 확인 결과, RHEL 9.5에서 해당 기능 활용 가능. 이는 RHEL 9.5가 eBPF 기능에 한하여 커널 6.8의 기능을 가져왔기 때문.
 - Jenkins, ArgoCD 등 CI/CD 추가
 - Prometheus, Grafana 얹어서 모니터링 추가.
 
