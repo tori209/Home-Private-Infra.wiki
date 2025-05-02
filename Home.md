@@ -19,6 +19,12 @@ README에 적는 대신, 여기에 작업 일지를 적을 예정.
 - Raspberry Pi 4 Model B
     - 관리 목적으로만 활용할 계획. 성능이 위의 요소보다 좀 달려서, 컴퓨팅 자원으로 쓰긴 어려울 것 같음.
     - Container 돌릴 필요가 있다면 HypriotOS를 올려야 할 수도 있음. 조교할 때 썼던 자료 참고하자.
+- HPE ML110 Gen 9
+    - 2025.05.03 중고로 매입. 3TB HDD 추가로 받음.
+    - CPU E5-2560v4 or E5-2530Lv3으로 CPU 갈아끼우고, RAM을 DDR4 32GB ECC/REG * 2로 업그레이드 예정
+    - Proxmox로 적절히 분할해서, 일부는 K8S에 넣고 일부는 관제/모니터링 목적으로 활용할 것임. (Grafana, KeyClock, Vault 등)
+    - 이걸 도입하면서 MiniPC는 온전히 Worker로만 쓸 수 있게 되었음.
+
 
 ## 목표
 - WOL 설정으로 원격 부팅
