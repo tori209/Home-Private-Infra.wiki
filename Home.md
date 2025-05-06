@@ -39,9 +39,11 @@ README에 적는 대신, 여기에 작업 일지를 적을 예정.
 
 ## 안할 것
 - 자원 추가 확보나 실제 서버 장비 구하기 전까지는 무조건 보류해야 할 대상들.
-1. Proxmox 등 Hypervisor를 활용한 가상화 / OpenShift 및 Openstack
+1. ~Proxmox 등 Hypervisor를 활용한 가상화~ / OpenShift 및 Openstack
     - N150은 4코어 4스레드. 자원 부족해서 시도만 가능할 것으로 추정.
     - 올림픽 정신으로 시도만 해보겠다면 뭐... 근데 배보다 배꼽이 더 클 것 같음. AWS에서 해보던가.
+        - 나중에 Public-Private Cloud 통합 실험을 진행해볼까?
+    - (2025.05.07 수정): ML110을 얻어서 CPU 교체 후 Proxmox 적용 가능할 것으로 보임.
 2. Ceph 스토리지
     - 마찬가지로 자원 문제. 스토리지로 굴릴 PC가 없다.
     - 다만, NFS를 배제해도 되고, 굳이 MinIO 같은 다른 Storage 서비스를 얹을 필요성도 줄어드니 기회만 있다면 구성하고 싶다.
