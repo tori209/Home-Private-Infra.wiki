@@ -9,22 +9,39 @@ README에 적는 대신, 여기에 작업 일지를 적을 예정.
 인프라 구성 설정 파일은 이 레포지토리에 계속 추가한다.
 
 ## 가용 하드웨어 자원
+### 실제 투입 자원 (2025.05.08 기준)
 - Chatreey T9H, T10 / SOYO M4 PRO 각 1대
     - 모두 N150, 16GB, 512GB. 비용 문제로 미니 PC가 최선.
     - 아쉽게도 BMC 칩셋이 없음. IPMI 설정 불가.
     - 대신 Spec 상 WOL은 가능한 것으로 보임. 원격 부팅이라도 가능해서 다행이라고 생각.
-- ASUS RT-82U + Merlin Firmware
-    - WD Passport를 USB에 물려서 NFS 서버로 써먹기 위함. (적용 완료; [문서](https://github.com/tori209/Home-Private-Infra/wiki/2025.04.26:-ASUS-%EA%B3%B5%EC%9C%A0%EA%B8%B0%EB%A5%BC-NFS-%EC%84%9C%EB%B2%84%EB%A1%9C-%ED%99%9C%EC%9A%A9) 참고.)
-    - 나중에 쿠버네티스 NFS 프로비저너 물려서 Storage로 써먹을 예정.
-- Raspberry Pi 4 Model B
-    - 관리 목적으로만 활용할 계획. 성능이 위의 요소보다 좀 달려서, 컴퓨팅 자원으로 쓰긴 어려울 것 같음.
-    - Container 돌릴 필요가 있다면 HypriotOS를 올려야 할 수도 있음. 조교할 때 썼던 자료 참고하자.
+- Cisco C3560CG-8TC-S
+    - 1Gbps 포트 8개 + 업링크용 1Gbps RJ45 / SFF 2쌍
+    - L3 스위치로, 동적 라우팅 프로토콜 지원 및 VLAN 기능 제공. (연구실에서 쓰고 싶어도 못썼던 기능 써볼 수 있게 됨.)
+    - 이걸 이용해서 실습 네트워크 구성 예정.
 - HPE ML110 Gen 9
     - 2025.05.03 중고로 매입. 3TB HDD 추가로 받음.
     - CPU E5-2560v4 or E5-2530Lv3으로 CPU 갈아끼우고, RAM을 DDR4 32GB ECC/REG * 2로 업그레이드 예정
     - Proxmox로 적절히 분할해서, 일부는 K8S에 넣고 일부는 관제/모니터링 목적으로 활용할 것임. (Grafana, KeyClock, Vault 등)
     - 이걸 도입하면서 MiniPC는 온전히 Worker로만 쓸 수 있게 되었음.
+- Lenovo ThinkCentre M700
+    - 2025.05.08 중고나라에서 획득
+    - i5-6500, 16GB, SSD 256GB, HHD 1TB
+    - 들여온 목적은 2개
+        - Asus RT-82U를 간이 NFS로 두는게 싫었기 때문 + 말 그대로 "공유기"이기 떄문에 커스터마이징 한계 존재. 뭘 깔려고 해도 성능 문제 + 깔기 어려움
+        - ML110이 생각보다 시끄러움; 버티려면 버티긴 하겠는데, 종종 끄긴 해야할 듯.
+    - 스토리지가 짱짱해서, Registry나 Harbor를 올려서 프라이빗 이미지 서버로 활용해도 좋을 것으로 보임.
+    - ML110이 꺼졌을 때 관리용으로 쓸 서버로 사용해도 괜찮을 것 같음.
 
+### 예비용
+- Raspberry Pi 4 Model B
+    - 관리 목적으로만 활용할 계획. 성능이 위의 요소보다 좀 달려서, 컴퓨팅 자원으로 쓰긴 어려울 것 같음.
+    - Container 돌릴 필요가 있다면 HypriotOS를 올려야 할 수도 있음. 조교할 때 썼던 자료 참고하자.
+- ASUS RT-82U + Merlin Firmware
+    - WD Passport를 USB에 물려서 NFS 서버로 써먹기 위함. (적용 완료; [문서](https://github.com/tori209/Home-Private-Infra/wiki/2025.04.26:-ASUS-%EA%B3%B5%EC%9C%A0%EA%B8%B0%EB%A5%BC-NFS-%EC%84%9C%EB%B2%84%EB%A1%9C-%ED%99%9C%EC%9A%A9) 참고.)
+    - ~나중에 쿠버네티스 NFS 프로비저너 물려서 Storage로 써먹을 예정~
+    - 2025.05.08 수정: Lenovo ThinkCentre M700을 업어와서 스토리지로 안돌려도 됨. 가능하면 제외할 예정.
+    - [Cisco C3560CG 8포트 제품](https://github.com/tori209/Home-Private-Infra/wiki/2025.04.27:-%EC%8A%A4%EC%9C%84%EC%B9%98-%EC%A0%95%EB%B3%B4-%EC%88%98%EC%A7%91)도 있어서 실습 네트워크에서 진짜로 제외해도 될 것으로 보임.
+    - 장비 모으다 보니 규모가 커져서 4포트 뿐인 이 제품을 쓰기 힘들어진 점도 있음.
 
 ## 목표
 - WOL 설정으로 원격 부팅
